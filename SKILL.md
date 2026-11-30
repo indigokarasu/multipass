@@ -8,7 +8,7 @@ includes:
 - scripts/**
 metadata:
   author: Indigo Karasu (indigokarasu)
-  version: "4.2.0"
+  version: "4.3.0"
 tags:
 - sandbox
 - capability-gap
@@ -76,7 +76,7 @@ Four phases. Task first, tools second, execution third, report last. See `refere
 - `multipass.search {description}` -- discovery only
 - `multipass.sessions` -- list recent sessions
 - `multipass.replay {session_id}` -- re-execute replay script (new session, new identity)
-- `multipass.status` -- config, source health
+- `multipass.status` -- config, source health (including the age of the last reponebula map fetched)
 
 ## Responsibility Boundary
 
@@ -162,6 +162,7 @@ Error handling in multipass follows a strict isolation contract: never leak sess
 | `references/workflow.md` | Before executing a multipass run. Full 4-phase procedure (Plan, Fill Gaps, Execute, Report). |
 | `references/orchestration.md` | Before Phase 1 (plan) config check; before spawning workers; when setting up checkpoints or recovery logic |
 | `references/surfaces.md` | During Phase 2 (fill gaps) discovery; when searching for candidate tools or APIs |
+| `scripts/reponebula_search.py` | During Phase 2, to search the reponebula map for all gaps at once (setup in `references/surfaces.md` §3) |
 | `references/scoring.md` | During Phase 2 candidate evaluation; when scoring and ranking discovered tools |
 | `references/resilience.md` | When an endpoint fails or returns an error; when provisioning throwaway identity; when hitting CAPTCHA/gates; when applying reframing tactics |
 | `references/loop-prevention.md` | Before any worker execution; when enforcing circuit breakers and anti-stall rules |
@@ -173,4 +174,5 @@ Error handling in multipass follows a strict isolation contract: never leak sess
 ## Support Files
 
 - `references/journal.md` — Journal
+- `scripts/reponebula_search.py`: search the reponebula map, one result group per gap, with trust hints. Usage: `reponebula_search.py --data DIR --need TEXT [--need TEXT ...] [--top N] [--kind repo|skill|mcp]`
 - `scripts/update.sh` — Usage: update.sh [--help] — pull latest skill version from upstream

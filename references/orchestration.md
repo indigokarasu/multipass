@@ -45,7 +45,7 @@ Not every task needs four parallel workers. Match effort to complexity.
 | Moderate | 1-2, unclear | "Convert PDF to searchable text" | 1-2 targeted workers |
 | Complex | 3+, broad | "Build a pipeline: scrape, parse, enrich, export" | Full parallel set (4) |
 
-**Simple tasks**: the orchestrator searches 1-2 surfaces inline (no workers spawned). Check `references/scoring.md` §Known zero-auth free APIs first -- the answer may already be there.
+**Simple tasks**: the orchestrator searches 1-2 surfaces inline (no workers spawned). Check `references/scoring.md` §Known zero-auth free APIs first -- the answer may already be there. For a gap about agent tooling (an MCP server, a skill, browser or phone automation), the reponebula map is a good inline surface: one call, signals included.
 
 **Moderate tasks**: spawn only the workers for the surfaces most likely to help. If the gap is "PDF parsing," searching the MCP registry and ClawHub is useful; searching public API directories probably isn't.
 
@@ -59,7 +59,7 @@ This avoids paying 5x token cost for a task one inline search could answer.
 |-----------|----------|---------|-----------|
 | `clawhub` | ClawHub API, Skills.sh, h4gen FTS index | 300s | moderate, complex |
 | `mcp-registry` | MCP Registry, Glama, Smithery, PulseMCP | 300s | moderate, complex |
-| `github` | GitHub Code Search, Agnxi sitemap | 300s | complex |
+| `github` | reponebula map, then GitHub web search for weak needs, Agnxi sitemap | 300s | moderate, complex |
 | `apis` | public-apis, RapidAPI, general web | 300s | moderate, complex |
 | `execute` | n/a (uses resolved tools) | 0 | always (after resolution) |
 
