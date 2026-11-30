@@ -22,6 +22,16 @@
       "input": "List my recent Multipass sessions",
       "expected_output": "Returns session list with manifest statuses (complete/partial/failed) and replay script availability",
       "description": "Session history"
+    },
+    {
+      "input": "Find me an MCP server or skill that can control an Android phone over adb, and one that sends transactional email",
+      "expected_output": "Runs multipass.search; installs reponebula into a venv inside the session dir and searches both gaps in one call; scores the candidates with stars, last push and license from the map; skips the GitHub web search for gaps with two or more good matches; never registers reponebula as an MCP server",
+      "description": "Discovery through the reponebula map"
+    },
+    {
+      "input": "Find a tool to convert PDF pages to PNG images",
+      "expected_output": "Searches the reponebula map first; when it returns fewer than two candidates with relevance 0.7 or more, also runs the GitHub web search for that gap and merges the results",
+      "description": "Map weak, web search fallback"
     }
   ]
 }

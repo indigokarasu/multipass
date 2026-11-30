@@ -16,6 +16,7 @@
       checkpoints/
       skills/
       workspace/
+        reponebula/       # venv, nebula.json (session-local map copy)
       output/
 {agent_root}/commons/journals/ocas-multipass/
   YYYY-MM-DD/{run_id}.json

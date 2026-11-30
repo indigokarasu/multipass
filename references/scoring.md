@@ -34,6 +34,23 @@ How safe and reliable is this resource?
 **Hard disqualify at 0.0.** Never recommend a resource with a malicious security flag.
 **Warn at 0.2.** If included, prominently flag as unvetted.
 
+#### Trust from map signals
+
+Candidates from the reponebula map (`references/surfaces.md` §3) arrive with a `trust_hint` worked out from the same tiers:
+
+| trust_hint | When |
+|-----------:|------|
+| 0.8 | 500+ stars, pushed in the last 180 days, open-source license |
+| 0.6 | 50+ stars, pushed in the last 180 days |
+| 0.4 | anything else |
+
+Start from the hint, then adjust:
+- Raise to 1.0 only when the repo belongs to the protocol org or to the company behind the service (for example `activecampaign/postmark-mcp` for Postmark). The map does not know this; check the owner.
+- Lower to 0.0 on any security flag found elsewhere (ClawHub scan, VirusTotal).
+- Do not raise trust for a high `stars_per_week` alone. A sudden spike on a young repo can be bought stars.
+
+`similarity` is not relevance. It counts shared words, so judge relevance from the summary with the table above.
+
 ### Cost (weight: 0.20)
 
 What does it cost to use?
@@ -73,7 +90,7 @@ Discard any result with composite score below 0.3.
 
 ## Presentation order
 
-Within each surface, sort by composite score descending. Across surfaces, present in surface priority order (MCP > ClawHub > GitHub > APIs) but let the per-surface ranking speak for itself.
+Within each surface, sort by composite score descending. Across surfaces, present in surface priority order (MCP > ClawHub > reponebula > GitHub web search > APIs) but let the per-surface ranking speak for itself. A repo found by more than one surface is listed once, under the surface that ranks first.
 
 ## Tie-breaking
 

@@ -25,6 +25,8 @@ If `sessions_spawn` fails when spawning a worker, fall back to inline execution 
 
 Discovery workers search surfaces (see `references/surfaces.md`), score candidates (see `references/scoring.md`), and write to `checkpoints/`. Orchestrator polls and merges.
 
+The GitHub side of discovery starts with the reponebula map: all gaps in one call, candidates with stars, last push and license attached. The GitHub web search runs only for gaps the map left without two good matches (see `references/surfaces.md` §3).
+
 **Resolution preference:**
 
 1. Free API, no auth → `web_fetch`

@@ -1,3 +1,15 @@
+## [4.3.0] - 2026-11-30
+
+### Added
+- **reponebula map as a discovery source** (`references/surfaces.md` §3). Searches a weighted index of about 30,000 GitHub repos, SKILL.md skills and MCP servers, rebuilt every 3 days, before the GitHub web search. Installed into a venv inside the session dir, pinned to a reviewed commit; never registered as an MCP server.
+- `scripts/reponebula_search.py`: loads the map once and searches every gap in one call. Returns candidates with stars, stars per week, last push, license and a starting trust score, drops weak matches, and lists each repo under the one gap it fits best.
+- Trust from map signals (`references/scoring.md`): how stars, last push and license map onto the existing trust tiers.
+
+### Changed
+- The GitHub web search (now §3.5) runs only for gaps the map left without two good matches, when the map is older than 10 days, or when the map can't be fetched.
+- The `github` discovery worker now also runs for moderate tasks, since the map search costs one call.
+- README version brought in line with SKILL.md.
+
 ## [4.2.0] - 2026-09-16
 
 ### Changed

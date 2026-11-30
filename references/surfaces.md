@@ -133,9 +133,74 @@ ClawHub and Skills.sh install commands are NOT interchangeable. A `clawhub insta
 
 ---
 
-## 3. GitHub
+## 3. reponebula map
 
-Broad search across repositories for skills, MCPs, and API wrappers.
+A ready-made, weighted index of about 30,000 GitHub repos, SKILL.md skills and MCP servers (the whole official MCP registry included), rebuilt every 3 days by [pierridotite/reponebula](https://github.com/pierridotite/reponebula) (Apache-2.0, Python standard library only). One search returns repos with their stars, stars per week, last push and license already attached, so candidates can be scored without fetching each README. It also matches synonyms (k8s and kubernetes, scrape and crawl, transcribe and speech), so a tool described in other words still turns up.
+
+Search it before the GitHub web search below. It is strongest on agent tooling: MCP servers, agent skills, browser and phone automation, LLM tooling, developer tools. It is weak on general single-purpose utilities (a PDF-to-PNG converter, a Whisper wrapper with few stars), because it only collects repos from its own list of themes and above a star floor.
+
+### Setup (once per session, inside the session dir)
+
+```bash
+RB={session_dir}/workspace/reponebula
+python3 -m venv "$RB/venv"
+PIP_NO_CACHE_DIR=1 "$RB/venv/bin/pip" install -q --disable-pip-version-check \
+  "https://github.com/pierridotite/reponebula/archive/61a6dcc037aa398234b3d629135cc6e0ad762b02.tar.gz"
+"$RB/venv/bin/reponebula" --config "$RB/none.toml" --data "$RB" fetch
+```
+
+- The package is pinned to a reviewed commit. Bump the pin only after reading the diff; never install from `main` at run time.
+- `--config` points at a file that does not exist, so a stray `nebula.toml` in the working directory is never read. `PIP_NO_CACHE_DIR=1` keeps pip, and the build step it starts, from writing a cache outside the session dir (the `--no-cache-dir` flag alone does not reach the build step).
+- reponebula needs Python 3.11 or newer. On an older Python the install fails; treat the surface as unreachable.
+- `fetch` downloads the published map (about 14 MB compressed, 67 MB on disk) to `$RB/nebula.json`. Setup takes about 10 seconds.
+- Never register reponebula as an MCP server (`reponebula mcp`, `claude mcp add`). That changes global MCP config and breaks isolation. The command line and the script below give the same results.
+
+### Query
+
+Run every gap in one call, so the map is loaded once. `{skill_dir}` is the folder that holds this skill's `SKILL.md`.
+
+```bash
+"$RB/venv/bin/python" -I {skill_dir}/scripts/reponebula_search.py --data "$RB" \
+  --need "android adb control" --need "transactional email sending" --top 5
+```
+
+Add `--kind mcp` (or `skill`, `repo`, repeatable) to restrict the kind.
+
+### Query strategy
+
+- Write each need as a short plain phrase naming the action and the object, 2 to 6 words: `"headless browser scraping"`, `"speech to text"`. Long sentences dilute the match.
+- A need that comes back `weak` or `empty`: run it once more with other words (`"send transactional email api"` instead of `"email sending"`). Then stop.
+
+### Response parsing
+
+JSON with `map_built`, `map_age_days`, `map_stale`, and one entry per need with `status` (`strong`, `weak`, `empty`) and `candidates`. Each candidate carries:
+- `resource_id`, `name`, `url`, `kind` (`repo`, `skill` or `mcp`), `skills` (paths of SKILL.md files in the repo)
+- `summary`, `language`, `license`, `stars`, `stars_per_week`, `days_since_push`
+- `similarity` (text match, 0 to 1), `why` (matched words and signals), `trust_hint` (see `references/scoring.md` §Trust from map signals)
+- `also_helps`: other needs in the same call this repo also matched. Each repo is listed once, under the need it fits best.
+
+Matches below 0.20 similarity are dropped by the script. `status: strong` means at least two candidates at 0.35 or above. It measures word overlap, not fitness: "speech to text" scores high on a speech-to-speech repo. Relevance is still judged with the rubric in `references/scoring.md`.
+
+### When to also run the GitHub web search
+
+Run section 3.5 for a need only when one of these holds:
+- fewer than 2 reponebula candidates score 0.7 or more on relevance (rubric, after reading the summary)
+- `map_stale` is true (map older than 10 days)
+- setup or fetch failed (no network to GitHub Pages, no `venv` module): log `degraded: reponebula` to `decisions.jsonl` and treat the surface as unreachable
+
+### Trust signals
+
+Already in the result: stars, stars per week, days since last push, license. Archived repos and MCP registry entries without a real repo are left out of the map. The map does not check security scans or whether a repo is official.
+
+### Resource ID format
+
+`gh:{owner}/{repo}` for repos and skills, `mcp:{registry-name}` for MCP servers listed in the official registry.
+
+---
+
+## 3.5. GitHub web search
+
+Broad search across repositories for skills, MCPs, and API wrappers. Use it for needs the reponebula map left weak or empty (see section 3).
 
 ### Endpoint
 
