@@ -5,10 +5,10 @@ description: 'Accomplishes tasks that need tools the agent does not have. Plans 
 source: https://github.com/indigokarasu/multipass
 includes:
 - references/**
-- scripts/**
+- scripts/reponebula_search.py
 metadata:
   author: Indigo Karasu (indigokarasu)
-  version: "4.3.0"
+  version: "5.0.0"
 tags:
 - sandbox
 - capability-gap
@@ -22,6 +22,8 @@ triggers:
 ---
 
 # Multipass
+
+**In Claude** (Claude Code, Cowork, claude.ai), read `references/claude.md` before the first run. It says where the session directory goes, what replaces a worker, and which steps on this page still wait for the user there.
 
 Accomplish tasks that require tools you don't have. Fire and forget. User invokes `multipass.run {task}`, Multipass runs to completion, user gets the output. No check-ins, no approval gates, no escalation.
 
@@ -106,7 +108,7 @@ Path: `{agent_root}/commons/journals/ocas-multipass/YYYY-MM-DD/{run_id}.json`
 This skill implements the recovery contract from `spec-ocas-recovery.md`.
 
 - **Evidence**: Every multipass.run writes an evidence record to `{agent_root}/commons/data/ocas-multipass/evidence.jsonl`, including failed runs. The `not_activity_reason` field is mandatory when no side effects occur.
-- **Gap detection**: Not applicable — on-demand only.
+- **Gap detection**: Not applicable, on-demand only.
 - **Degraded mode**: When sandbox tools are unavailable, logs `degraded: <tool>` and attempts fallback approaches per existing resilience patterns.
 - **Log compaction**: Session logs older than 30 days compacted to summaries. Last 7 days retained.
 
@@ -114,7 +116,7 @@ This skill implements the recovery contract from `spec-ocas-recovery.md`.
 
 See `references/storage-layout.md` for the full directory structure.
 
-**Token storage discipline** (per [[`spec-ocas-skill-improvements.md` ⚠️ Pending spec] ⚠️ Pending spec — not yet authored] §5.1): Session tokens and service credentials are stored at the standard path `~/.hermes/{service}_token.json` with the following validation before every request:
+**Token storage discipline**: Session tokens and service credentials are stored at the standard path `~/.hermes/{service}_token.json` with the following validation before every request:
 1. **Freshness check** — compare `expires_at` against `now + 5min`; if expired or expiring within 5 minutes, refresh the token before executing the multiplexed request. Do not send a stale token.
 2. **Shape validation** — verify the file is valid JSON with `{access_token, token_type, expires_at}` fields. A corrupt or missing token file is logged as `token_error` and the request fails with `auth_failure` — never attempt a request with an empty/invalid token.
 3. **Cleanup** — after a refresh, atomically write the new token to the standard path before releasing dependents. Do not leave a mix of old/new tokens per service.
@@ -135,7 +137,7 @@ On first run (`multipass.init`):
 
 ## Ontology Types
 
-Multipass does not extract entities and does not emit Chronicle signals.
+Multipass does not extract entities and does not emit signals.
 
 ## Visibility
 
@@ -151,14 +153,11 @@ Error handling in multipass follows a strict isolation contract: never leak sess
 - **Failure reports are valid outputs** — If all approaches fail, the manifest documents every tried path and failure reason. A complete failure report is still a useful artifact and counts as task completion.
 - **Session isolation is absolute** — All files must stay within the session directory. Nothing leaks to the platform, global config, or other sessions. An isolation violation is a serious incident.
 
-## Self-Update
-
-`multipass.update` pulls the latest version from GitHub. See `references/self-update.md`.
-
 ## Support File Map
 
 | File | When to read |
 |------|-------------|
+| `references/claude.md` | Before the first run in Claude. |
 | `references/workflow.md` | Before executing a multipass run. Full 4-phase procedure (Plan, Fill Gaps, Execute, Report). |
 | `references/orchestration.md` | Before Phase 1 (plan) config check; before spawning workers; when setting up checkpoints or recovery logic |
 | `references/surfaces.md` | During Phase 2 (fill gaps) discovery; when searching for candidate tools or APIs |
@@ -167,12 +166,10 @@ Error handling in multipass follows a strict isolation contract: never leak sess
 | `references/resilience.md` | When an endpoint fails or returns an error; when provisioning throwaway identity; when hitting CAPTCHA/gates; when applying reframing tactics |
 | `references/loop-prevention.md` | Before any worker execution; when enforcing circuit breakers and anti-stall rules |
 | `references/okrs.md` | During OKR evaluation. Skill-specific targets for tool invocation, spawn depth, isolation, schedule, data integrity. |
-| `references/self-update.md` | When running `multipass.update`. |
 | `references/interactive-menu.md` | When invoked interactively via `/` command. |
 | `references/storage-layout.md` | When creating or inspecting session directories. |
 
 ## Support Files
 
-- `references/journal.md` — Journal
+- `references/journal.md`: journal format
 - `scripts/reponebula_search.py`: search the reponebula map, one result group per gap, with trust hints. Usage: `reponebula_search.py --data DIR --need TEXT [--need TEXT ...] [--top N] [--kind repo|skill|mcp]`
-- `scripts/update.sh` — Usage: update.sh [--help] — pull latest skill version from upstream

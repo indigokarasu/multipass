@@ -1,0 +1,13 @@
+{
+  "mode": "on",
+  "version": "5.0.0",
+  "stuck_needs_failure": true,
+  "coach": true,
+  "stop_hold": true,
+  "breaker_live": true,
+  "empty_stop_hold": true,
+  "handback_live": true,
+  "unfixed_hold": true,
+  "manual_hold": true,
+  "store": ""
+}

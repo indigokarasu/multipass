@@ -1,3 +1,30 @@
+# Changelog
+
+## [5.0.0] - 2026-12-31
+
+This repository is now a Claude plugin as well as a skill. The `ocas-multipass` skill stays at the top, so Hermes and OpenClaw installs update as before.
+
+### Added
+- A Claude plugin named `multipass`, and a marketplace file to install it from (`/plugin install multipass --marketplace indigokarasu/multipass`).
+- Hooks for Claude (`hooks/`, `scripts/gate.py`). They add a note to a failed call, block a third identical try, and hold a turn that ends with a failure still open. In Claude Duet, where Claude sends messages with a tool, they also hold a message that gives up too early or hands you a step Claude has not checked. A message that reports a refusal is never held once the refusal is recorded.
+- The `stuck` skill (`skills/stuck`): how to tell a refusal from a failure, what a refusal closes, and the routes to try when something broke.
+- `mp find` looks through known fixes on the machine Claude runs on, so the lookup works without a server.
+- Settings outside the plugin, in `~/.multipass`: switches, your own fixes and names to recognise. Updates leave them alone.
+- An optional shared store for a server of your own (`store/`).
+- `references/claude.md`: what changes when Claude runs `ocas-multipass`. It makes no throwaway accounts there, and it waits for your yes where Claude's permission rules ask for one.
+- `scripts/private_check.py`, which stops the tests and the build when personal details are in the files.
+- A "Works with" table in the README: which agents were tested, and which parts run there.
+- A test suite, evals for the new skill, and the `LICENSE` file the README already pointed to.
+
+### Changed
+- The README is rewritten for both parts.
+- `evals/`, `tests/` and the build scripts are not in the packaged plugin.
+
+### Fixed
+- `SKILL.md` no longer points to an updater and a page that were removed in September.
+- A broken placeholder link in the token storage section is gone.
+- The sample journals hold placeholders for the model and the host.
+
 ## [4.3.0] - 2026-11-30
 
 ### Added
@@ -40,8 +67,6 @@
 - ✓ Storage layout properly declared
 - ✓ Journal output paths configured
 - ✓ Version: 4.0.0 → 4.0.1
-
-# Changelog
 
 ## [4.1.1] - 2026-04-08
 

@@ -1,0 +1,15 @@
+{
+  "name": "indigokarasu",
+  "description": "Multipass, from Indigo Karasu.",
+  "owner": {
+    "name": "Indigo Karasu"
+  },
+  "plugins": [
+    {
+      "name": "multipass",
+      "source": "./",
+      "description": "Work around a block before reporting it. A skill for finding working routes, plus hooks that coach at a failed call, stop identical retries and hold a report that gives up too early.",
+      "category": "productivity"
+    }
+  ]
+}
