@@ -1,6 +1,6 @@
 {
   "mode": "on",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "stuck_needs_failure": true,
   "coach": true,
   "stop_hold": true,

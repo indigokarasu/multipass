@@ -220,7 +220,7 @@ def test_after_a_failure_the_handback_rule_still_takes_it(d):
 def test_shipped_version_and_switch():
     pj = json.load(open(os.path.join(ROOT, ".claude-plugin", "plugin.json")))
     cfg = json.load(open(os.path.join(ROOT, "hooks", "config.json")))
-    assert pj["version"] == cfg["version"] == "5.0.0"
+    assert pj["version"] == cfg["version"] == "5.1.0"
     assert cfg["manual_hold"] is True and cfg["unfixed_hold"] is True
 
 

@@ -1,5 +1,27 @@
 # Changelog
 
+## [5.1.0] - 2026-12-31
+
+The hooks now run in Codex, Hermes and OpenClaw. In Claude they work as they did in 5.0.0.
+
+### Added
+- `scripts/host.py`, a translator between the hooks of the other agents and `scripts/gate.py`.
+- Codex: `.codex-plugin/plugin.json` and `hooks/codex.json`. Exit codes and failed MCP calls are read from the session file, because Codex does not pass them to hooks. Commands that fail in the background are caught at the end of the turn.
+- Hermes: a plugin (`plugin.yaml`, `__init__.py`). Notes go inside the JSON of a tool result, so Hermes can still read it.
+- OpenClaw: a plugin (`openclaw.plugin.json`, `package.json`, `openclaw/index.js`).
+- An open failure that Hermes or OpenClaw will not hold a turn for is told again with your next message, once.
+- A README table of what the hooks can and cannot do in each agent.
+- Tests for the translator and the three plugins.
+
+### Changed
+- The README tells Codex users to trust the hooks. In 5.0.0 it said not to, because they were written for Claude alone.
+- OpenClaw loads this repository as a plugin of its own kind, so the install now needs `--accept-capabilities`.
+
+### Known limits
+- Hermes holds a turn only after a file change, and OpenClaw only while the turn has done nothing but read.
+- Codex runs no hook after a refused call, and a session without a session file gets no notes.
+- Failed MCP calls in Hermes are untested.
+
 ## [5.0.0] - 2026-12-31
 
 This repository is now a Claude plugin as well as a skill. The `ocas-multipass` skill stays at the top, so Hermes and OpenClaw installs update as before.

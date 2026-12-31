@@ -1,0 +1,12 @@
+{
+  "name": "multipass",
+  "version": "5.1.0",
+  "private": true,
+  "description": "Multipass as an OpenClaw plugin. The other agents do not read this file.",
+  "license": "MIT",
+  "type": "module",
+  "openclaw": {
+    "extensions": ["./openclaw/index.js"],
+    "compat": { "pluginApi": ">=2026.12.0" }
+  }
+}

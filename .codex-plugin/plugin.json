@@ -1,0 +1,21 @@
+{
+  "name": "multipass",
+  "version": "5.1.0",
+  "description": "Work around a block before reporting it. A skill for finding working routes, plus hooks that coach at a failed call, stop identical retries and hold a report that gives up too early.",
+  "author": {
+    "name": "Indigo Karasu"
+  },
+  "homepage": "https://github.com/indigokarasu/multipass",
+  "repository": "https://github.com/indigokarasu/multipass",
+  "license": "MIT",
+  "keywords": [
+    "blocked",
+    "retry",
+    "recovery",
+    "routing",
+    "refusals",
+    "tools"
+  ],
+  "skills": "./skills/",
+  "hooks": "./hooks/codex.json"
+}

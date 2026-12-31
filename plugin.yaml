@@ -1,0 +1,13 @@
+name: multipass
+version: "5.1.0"
+description: "Work around a block before reporting it: a note at a failed call, a stop on the third identical try, and a reminder when a turn ends with a failure still open."
+author: "Indigo Karasu"
+license: MIT
+homepage: "https://github.com/indigokarasu/multipass"
+provides_hooks:
+  - pre_llm_call
+  - pre_tool_call
+  - transform_tool_result
+  - pre_verify
+  - post_llm_call
+  - post_compaction

@@ -1039,4 +1039,4 @@ def test_mine_counts_only_proven_recipe_wins(reg):
 def test_version_and_switches():
     cfg = json.load(open(os.path.join(ROOT, "hooks", "config.json")))
     pj = json.load(open(os.path.join(ROOT, ".claude-plugin", "plugin.json")))
-    assert pj["version"] == cfg["version"] == "5.0.0"
+    assert pj["version"] == cfg["version"] == "5.1.0"

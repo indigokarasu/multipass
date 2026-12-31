@@ -22,7 +22,8 @@ import zipfile
 root, out = sys.argv[1], sys.argv[2]
 INCLUDE = [".claude-plugin", "SKILL.md", "references", "hooks", "scripts", "skills", "recipes", "store",
            "assets", "README.md", "CHANGELOG.md", "LICENSE", "logo.png"]
-SKIP_FILES = {"package.sh", "private_check.py", "marketplace.json"}
+# The zip is for Claude. The other agents install from the repo and do not need it.
+SKIP_FILES = {"package.sh", "private_check.py", "marketplace.json", "host.py", "codex.json"}
 
 
 def files():

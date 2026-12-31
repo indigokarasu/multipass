@@ -18,7 +18,7 @@ Written atomically (write to `.tmp`, then rename). Never edit after writing.
   "run_identity": {
     "run_id": "r_xxxxxxx",
     "skill_name": "ocas-multipass",
-    "skill_version": "5.0.0",
+    "skill_version": "5.1.0",
     "journal_type": "action",
     "journal_spec_version": "1.3",
     "timestamp_start": "2026-04-04T10:00:00-07:00",
@@ -85,7 +85,7 @@ Written atomically (write to `.tmp`, then rename). Never edit after writing.
   "run_identity": {
     "run_id": "r_xxxxxxx",
     "skill_name": "ocas-multipass",
-    "skill_version": "5.0.0",
+    "skill_version": "5.1.0",
     "journal_type": "observation",
     "journal_spec_version": "1.3",
     "timestamp_start": "2026-04-04T10:00:00-07:00",

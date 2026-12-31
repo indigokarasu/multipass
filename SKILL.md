@@ -8,7 +8,7 @@ includes:
 - scripts/reponebula_search.py
 metadata:
   author: Indigo Karasu (indigokarasu)
-  version: "5.0.0"
+  version: "5.1.0"
 tags:
 - sandbox
 - capability-gap

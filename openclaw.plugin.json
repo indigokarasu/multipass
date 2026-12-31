@@ -1,0 +1,14 @@
+{
+  "id": "multipass",
+  "name": "Multipass",
+  "description": "Work around a block before reporting it: a note at a failed call, a stop on the third identical try, and a reminder when a turn ends with a failure still open.",
+  "version": "5.1.0",
+  "categories": ["other"],
+  "skills": ["./skills", "."],
+  "activation": { "onStartup": true },
+  "contracts": {
+    "conversationAccess": ["read"],
+    "agentToolResultMiddleware": ["openclaw"]
+  },
+  "configSchema": { "type": "object", "additionalProperties": false, "properties": {} }
+}

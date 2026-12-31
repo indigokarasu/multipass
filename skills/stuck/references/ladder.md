@@ -74,7 +74,7 @@ While the user is there. Halve each in unattended runs.
 
 ## Tool-to-route map
 
-For Claude, where the hooks run. Other agents can read it as examples. The hook sorts by tool, not by context. A route counts as tried only if one of these calls was logged since the gap opened.
+The tool names are Claude's. Other agents can read it as examples. The hook sorts by tool, not by context. A route counts as tried only if one of these calls was logged since the gap opened.
 
 | Class | Tools |
 |---|---|
